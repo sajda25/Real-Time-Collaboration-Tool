@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Collaborative Whiteboard</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="whiteboard-container">
+    <header class="whiteboard-header">
+      <div class="header-left">
+        <a href="/" class="back-link">← Home</a>
+        <h2>🎨 Whiteboard</h2>
+      </div>
+      <div class="header-center">
+        <div class="room-info">
+          <span class="room-label">Room:</span>
+          <span id="room-name" class="room-name"></span>
+        </div>
+      </div>
+      <div class="header-right">
+        <button id="theme-toggle" class="icon-btn" title="Toggle Dark Mode">🌙</button>
+        <div class="users-online">
+          <span class="users-icon">👥</span>
+          <span id="user-count">0</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="whiteboard-sidebar" id="usersSidebar">
+      <div class="sidebar-tabs">
+        <button class="tab-btn active" data-tab="users">👥 Users</button>
+        <button class="tab-btn" data-tab="chat">💬 Chat</button>
+      </div>
+      
+      <div class="tab-content active" id="users-tab">
+        <h3>Active Users</h3>
+        <div id="users-list"></div>
+      </div>
+      
+      <div class="tab-content" id="chat-tab">
+        <h3>Chat</h3>
+        <div id="chat-messages"></div>
+        <div class="chat-input-container">
+          <input type="text" id="chat-input" placeholder="Type a message..." autocomplete="off">
+          <button id="send-chat" class="btn-icon">📤</button>
+        </div>
+      </div>
+    </div>
+
+    <main class="whiteboard-main">
+      <div class="whiteboard-toolbar">
+        <div class="tool-group">
+          <label>Tool:</label>
+          <button id="pen-tool" class="tool-btn active" title="Pen">✏️</button>
+          <button id="eraser-tool" class="tool-btn" title="Eraser">🧹</button>
+        </div>
+
+        <div class="tool-group">
+          <label>Color:</label>
+          <input type="color" id="color-picker" value="#000000" class="color-picker">
+          <div class="color-presets">
+            <button class="color-btn" style="background: #000000" data-color="#000000"></button>
+            <button class="color-btn" style="background: #FF0000" data-color="#FF0000"></button>
+            <button class="color-btn" style="background: #00FF00" data-color="#00FF00"></button>
+            <button class="color-btn" style="background: #0000FF" data-color="#0000FF"></button>
+            <button class="color-btn" style="background: #FFFF00" data-color="#FFFF00"></button>
+          </div>
+        </div>
+
+        <div class="tool-group">
+          <label>Size:</label>
+          <input type="range" id="brush-size" min="1" max="20" value="3" class="brush-size-slider">
+          <span id="brush-size-display">3</span>
+        </div>
+
+        <div class="tool-group">
+          <button id="undo-btn" class="btn btn-small">↶ Undo</button>
+          <button id="clear-btn" class="btn btn-small btn-danger">🗑️ Clear</button>
+          <button id="download-btn" class="btn btn-small">📥 Download</button>
+        </div>
+      </div>
+
+      <div class="canvas-container">
+        <canvas id="whiteboard"></canvas>
+      </div>
+
+      <div class="whiteboard-footer">
+        <div class="status-bar">
+          <span id="connection-status" class="status connected">🟢 Connected</span>
+          <span id="canvas-info">Draw mode • Click and drag to draw</span>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Join Room Modal -->
+  <div id="join-modal" class="modal">
+    <div class="modal-content">
+      <h2>Join a Whiteboard Room</h2>
+      <p>Enter a room name to start collaborating</p>
+      <input type="text" id="username-input" placeholder="Your name" class="input-field">
+      <input type="text" id="room-input" placeholder="Room name (e.g., brainstorm-session)" class="input-field">
+      <button id="join-btn" class="btn btn-primary">Join Room</button>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="js/whiteboard.js"></script>
+</body>
+</html>

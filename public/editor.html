@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Collaborative Document Editor</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+  <div class="editor-container">
+    <header class="editor-header">
+      <div class="header-left">
+        <a href="/" class="back-link">← Home</a>
+        <h2>📝 Document Editor</h2>
+      </div>
+      <div class="header-center">
+        <div class="room-info">
+          <span class="room-label">Room:</span>
+          <span id="room-name" class="room-name"></span>
+        </div>
+      </div>
+      <div class="header-right">
+        <button id="theme-toggle" class="icon-btn" title="Toggle Dark Mode">🌙</button>
+        <div class="users-online">
+          <span class="users-icon">👥</span>
+          <span id="user-count">0</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="editor-sidebar" id="usersSidebar">
+      <div class="sidebar-tabs">
+        <button class="tab-btn active" data-tab="users">👥 Users</button>
+        <button class="tab-btn" data-tab="chat">💬 Chat</button>
+      </div>
+      
+      <div class="tab-content active" id="users-tab">
+        <h3>Active Users</h3>
+        <div id="users-list"></div>
+        <div id="typing-indicators"></div>
+      </div>
+      
+      <div class="tab-content" id="chat-tab">
+        <h3>Chat</h3>
+        <div id="chat-messages"></div>
+        <div class="chat-input-container">
+          <input type="text" id="chat-input" placeholder="Type a message..." autocomplete="off">
+          <button id="send-chat" class="btn-icon">📤</button>
+        </div>
+      </div>
+    </div>
+
+    <main class="editor-main">
+      <div class="editor-toolbar">
+        <input type="text" id="document-title" placeholder="Untitled Document" class="document-title">
+        
+        <div class="format-toolbar">
+          <button class="format-btn" data-command="bold" title="Bold (Ctrl+B)"><strong>B</strong></button>
+          <button class="format-btn" data-command="italic" title="Italic (Ctrl+I)"><em>I</em></button>
+          <button class="format-btn" data-command="underline" title="Underline (Ctrl+U)"><u>U</u></button>
+          <span class="divider">|</span>
+          <button class="format-btn" data-command="insertUnorderedList" title="Bullet List">• List</button>
+          <button class="format-btn" data-command="insertOrderedList" title="Numbered List">1. List</button>
+          <span class="divider">|</span>
+          <select class="format-select" id="font-size">
+            <option value="3">Normal</option>
+            <option value="5">Heading 1</option>
+            <option value="4">Heading 2</option>
+            <option value="2">Small</option>
+          </select>
+          <span class="divider">|</span>
+          <button class="format-btn" data-command="undo" title="Undo (Ctrl+Z)">↶</button>
+          <button class="format-btn" data-command="redo" title="Redo (Ctrl+Y)">↷</button>
+        </div>
+        
+        <div class="toolbar-actions">
+          <button id="save-btn" class="btn btn-small" title="Save (Ctrl+S)">💾 Save</button>
+          <button id="export-txt-btn" class="btn btn-small" title="Export as TXT">📄 TXT</button>
+          <button id="export-pdf-btn" class="btn btn-small" title="Export as PDF">📕 PDF</button>
+        </div>
+      </div>
+
+      <div class="editor-content">
+        <div id="editor" contenteditable="true" spellcheck="true" data-placeholder="Start typing... Your changes will be synced in real-time with all users in this room.">
+        </div>
+        <div id="cursors-container"></div>
+      </div>
+
+      <div class="editor-footer">
+        <div class="status-bar">
+          <span id="connection-status" class="status connected">🟢 Connected</span>
+          <span id="word-count">Words: 0 | Characters: 0</span>
+          <span id="last-saved">Not saved</span>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Join Room Modal -->
+  <div id="join-modal" class="modal">
+    <div class="modal-content">
+      <h2>Join a Room</h2>
+      <p>Enter a room name to start collaborating</p>
+      <input type="text" id="username-input" placeholder="Your name" class="input-field">
+      <input type="text" id="room-input" placeholder="Room name (e.g., project-alpha)" class="input-field">
+      <button id="join-btn" class="btn btn-primary">Join Room</button>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="js/editor.js"></script>
+</body>
+</html>
